@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0a1840">
+  <title>Olympus Slots · Happy Birthday Jo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-dark: #0a1840;
+      --bg-mid: #1a2a5a;
+      --gold: #f5c84c;
+      --gold-deep: #d4a017;
+      --gold-bright: #ffdf70;
+      --wine: #722f37;
+      --wine-dark: #4a1e25;
+      --wine-deeper: #2e0f14;
+      --marble: #f5f0e1;
+      --marble-dark: #c9c0a8;
+      --ink: #1a1a1a;
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    body {
+      font-family: "Cinzel", Georgia, serif;
+      color: var(--marble);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100dvh;
+      background:
+        radial-gradient(ellipse at top, var(--bg-mid) 0%, var(--bg-dark) 70%),
+        var(--bg-dark);
+    }
+
+    .app {
+      width: 100%;
+      max-width: 430px;
+      height: 100dvh;
+      max-height: 100dvh;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 18px 16px 22px;
+    }
+
+    @media (min-width: 500px) {
+      .app {
+        height: 92vh;
+        max-height: 900px;
+        border-radius: 50px;
+        box-shadow: 0 30px 100px rgba(0,0,0,0.6), 0 0 0 11px #1a1a1a, 0 0 0 13px #333;
+        background: radial-gradient(ellipse at top, var(--bg-mid) 0%, var(--bg-dark) 70%);
+      }
+      body { padding: 20px; }
+    }
+
+    /* === HEADER === */
+    .header {
+      flex: 0 0 auto;
+      text-align: center;
+      padding: 4px 0 14px;
+    }
+
+    .logo {
+      font-family: "Cinzel", serif;
+      font-weight: 900;
+      font-size: 22px;
+      letter-spacing: 3px;
+      color: var(--gold);
+      text-shadow: 0 2px 14px rgba(245, 200, 76, 0.5);
+    }
+
+    .spins-left {
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: var(--marble-dark);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+    .spins-left span {
+      color: var(--gold-bright);
+      font-weight: 900;
+      font-size: 12px;
+    }
+
+    /* === SLOT MACHINE === */
+    .machine {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 0 12px;
+    }
+
+    .machine-body {
+      width: 100%;
+      max-width: 340px;
+      background:
+        linear-gradient(180deg, var(--wine) 0%, var(--wine-dark) 70%, var(--wine-deeper) 100%);
+      border: 3px solid var(--gold);
+      border-radius: 16px;
+      box-shadow:
+        0 20px 50px rgba(0,0,0,0.5),
+        inset 0 1px 0 rgba(255,255,255,0.15),
+        inset 0 -4px 12px rgba(0,0,0,0.3);
+      position: relative;
+      padding: 16px 18px 18px;
+      animation: idleGlow 3.5s ease-in-out infinite;
+    }
+    @keyframes idleGlow {
+      0%, 100% { filter: drop-shadow(0 0 0 transparent); }
+      50%      { filter: drop-shadow(0 0 12px rgba(245, 200, 76, 0.35)); }
+    }
+    .machine-body.shake { animation: machineShake 0.35s ease-in-out; }
+    @keyframes machineShake {
+      0%, 100% { transform: translateX(0) rotate(0); }
+      20% { transform: translateX(-5px) rotate(-0.5deg); }
+      50% { transform: translateX(5px) rotate(0.5deg); }
+      80% { transform: translateX(-3px) rotate(0); }
+    }
+
+    /* Pediment */
+    .pediment {
+      position: relative;
+      margin: -36px auto 14px;
+      width: calc(100% + 4px);
+      height: 44px;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.4));
+    }
+    .pediment-triangle {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, var(--marble) 0%, var(--marble-dark) 100%);
+      clip-path: polygon(0 100%, 50% 0, 100% 100%);
+    }
+    .pediment-text {
+      position: absolute;
+      bottom: 5px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: "Cinzel", serif;
+      font-weight: 900;
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: var(--wine-dark);
+    }
+
+    /* Reels frame */
+    .reels-frame {
+      background: linear-gradient(180deg, #1a1d2e, #0f1220);
+      border: 3px solid var(--gold-deep);
+      border-radius: 10px;
+      padding: 10px;
+      box-shadow:
+        inset 0 4px 14px rgba(0,0,0,0.7),
+        inset 0 -1px 0 rgba(255,255,255,0.05);
+      transition: box-shadow 0.3s;
+    }
+    .reels-frame.winning {
+      animation: winFlash 0.4s ease-in-out 5;
+    }
+    @keyframes winFlash {
+      0%, 100% {
+        box-shadow: inset 0 4px 14px rgba(0,0,0,0.7);
+        border-color: var(--gold-deep);
+      }
+      50% {
+        box-shadow:
+          inset 0 0 30px var(--gold-bright),
+          0 0 40px var(--gold-bright);
+        border-color: var(--gold-bright);
+      }
+    }
+
+    .reels-window {
+      display: flex;
+      gap: 7px;
+      justify-content: center;
+    }
+
+    .reel {
+      width: 88px;
+      height: 100px;
+      background: linear-gradient(180deg, var(--marble) 0%, var(--marble-dark) 100%);
+      border: 2px solid var(--gold);
+      border-radius: 7px;
+      overflow: hidden;
+      position: relative;
+      box-shadow:
+        inset 0 6px 12px rgba(0,0,0,0.25),
+        inset 0 -2px 4px rgba(0,0,0,0.1);
+    }
+    .reel.locked { animation: reelLock 0.35s ease-out; }
+    @keyframes reelLock {
+      0%   { transform: translateY(0); }
+      35%  { transform: translateY(5px); }
+      65%  { transform: translateY(-2px); }
+      100% { transform: translateY(0); }
+    }
+
+    .reel-strip {
+      display: flex;
+      flex-direction: column;
+      will-change: transform;
+    }
+
+    .symbol {
+      width: 88px;
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 58px;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    /* Side glare reflections on reels */
+    .reel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg,
+        rgba(255,255,255,0.18) 0%,
+        rgba(255,255,255,0) 25%,
+        rgba(255,255,255,0) 75%,
+        rgba(0,0,0,0.15) 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Message screen */
+    .message-screen {
+      background: var(--bg-dark);
+      border: 2px solid var(--gold-deep);
+      border-radius: 8px;
+      margin-top: 14px;
+      padding: 13px 14px;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.5);
+    }
+    #message {
+      font-family: "Cinzel", serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--gold-bright);
+      letter-spacing: 1.5px;
+      line-height: 1.4;
+      transition: opacity 0.25s;
+      text-transform: uppercase;
+    }
+
+    /* === PULL BUTTON === */
+    .pull-area {
+      flex: 0 0 auto;
+      padding: 4px 0 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pull-btn {
+      background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 50%, var(--gold-deep) 100%);
+      color: var(--wine-deeper);
+      border: 3px solid var(--gold-bright);
+      border-radius: 100px;
+      padding: 18px 40px;
+      font-family: "Cinzel", serif;
+      font-weight: 900;
+      font-size: 18px;
+      letter-spacing: 5px;
+      cursor: pointer;
+      box-shadow:
+        0 10px 28px rgba(0,0,0,0.45),
+        inset 0 2px 0 rgba(255,255,255,0.4),
+        inset 0 -3px 0 rgba(0,0,0,0.15);
+      transition: transform 0.12s, box-shadow 0.12s;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.3);
+      width: 100%;
+      max-width: 280px;
+      font-family: inherit;
+    }
+    .pull-btn:not(:disabled) {
+      animation: pullPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes pullPulse {
+      0%, 100% { box-shadow: 0 10px 28px rgba(0,0,0,0.45), inset 0 2px 0 rgba(255,255,255,0.4), inset 0 -3px 0 rgba(0,0,0,0.15); }
+      50%      { box-shadow: 0 10px 28px rgba(0,0,0,0.45), 0 0 22px rgba(245, 200, 76, 0.6), inset 0 2px 0 rgba(255,255,255,0.4), inset 0 -3px 0 rgba(0,0,0,0.15); }
+    }
+    .pull-btn:active {
+      transform: scale(0.94);
+      animation: none;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.4), inset 0 2px 4px rgba(0,0,0,0.2);
+    }
+    .pull-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      animation: none;
+    }
+
+    .signature {
+      font-family: "Cinzel", serif;
+      font-size: 9.5px;
+      letter-spacing: 2px;
+      color: var(--marble-dark);
+      opacity: 0.55;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    /* === WIN OVERLAY === */
+    .win-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at center, rgba(245, 200, 76, 0.25) 0%, rgba(10, 24, 64, 0.98) 70%),
+        var(--bg-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.7s;
+      z-index: 100;
+      overflow: hidden;
+    }
+    .win-overlay.show { opacity: 1; pointer-events: auto; }
+
+    .win-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+
+    .jackpot {
+      font-family: "Cinzel", serif;
+      font-weight: 900;
+      font-size: 52px;
+      letter-spacing: 3px;
+      color: var(--gold-bright);
+      text-shadow:
+        0 0 20px var(--gold),
+        0 0 40px var(--gold),
+        0 4px 0 var(--wine-dark);
+      animation: jackpotPop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      line-height: 1;
+    }
+    @keyframes jackpotPop {
+      0%   { transform: scale(0.2) rotate(-12deg); opacity: 0; }
+      60%  { transform: scale(1.15) rotate(3deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0); }
+    }
+
+    .prize-amount {
+      font-family: "Cinzel", serif;
+      font-weight: 900;
+      font-size: 110px;
+      color: var(--gold);
+      text-shadow:
+        0 0 30px var(--gold),
+        0 6px 0 var(--wine-dark),
+        0 12px 30px rgba(0,0,0,0.6);
+      letter-spacing: -3px;
+      line-height: 1;
+      margin-top: 18px;
+      animation: prizePop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s both;
+    }
+    @keyframes prizePop {
+      0%   { transform: scale(0); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .prize-message {
+      font-family: "Cinzel", serif;
+      font-size: 16px;
+      color: var(--marble);
+      margin-top: 14px;
+      letter-spacing: 1.5px;
+      font-weight: 600;
+      animation: prizePop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.65s both;
+    }
+
+    .divider {
+      width: 80px;
+      height: 1px;
+      background: var(--gold-deep);
+      margin: 32px auto 24px;
+      animation: prizePop 0.7s ease 0.85s both;
+    }
+
+    .signoff {
+      font-family: "Cinzel", serif;
+      font-weight: 700;
+      font-size: 24px;
+      color: var(--gold-bright);
+      letter-spacing: 3px;
+      animation: prizePop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 1.05s both;
+      text-shadow: 0 0 16px rgba(245, 200, 76, 0.5);
+    }
+
+    .signoff-from {
+      font-family: "Cinzel", serif;
+      font-size: 12px;
+      color: var(--marble-dark);
+      margin-top: 10px;
+      letter-spacing: 2.5px;
+      font-weight: 500;
+      animation: prizePop 0.7s ease 1.25s both;
+    }
+
+    /* Coins / confetti */
+    .coin {
+      position: absolute;
+      top: -50px;
+      font-size: 28px;
+      animation: coinFall linear forwards;
+      pointer-events: none;
+      z-index: 1;
+    }
+    @keyframes coinFall {
+      0%   { transform: translateY(0) rotate(0); opacity: 1; }
+      90%  { opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="app">
+
+    <div class="header">
+      <div class="logo">⚡ Olympus Slots ⚡</div>
+      <div class="spins-left">SPINS LEFT · <span id="spins">4</span></div>
+    </div>
+
+    <div class="machine">
+      <div class="machine-body" id="machine-body">
+        <div class="pediment">
+          <div class="pediment-triangle"></div>
+          <div class="pediment-text">★ OLYMPUS ★</div>
+        </div>
+
+        <div class="reels-frame" id="reels-frame">
+          <div class="reels-window">
+            <div class="reel" id="reel-0"><div class="reel-strip"></div></div>
+            <div class="reel" id="reel-1"><div class="reel-strip"></div></div>
+            <div class="reel" id="reel-2"><div class="reel-strip"></div></div>
+          </div>
+        </div>
+
+        <div class="message-screen">
+          <div id="message">Pull the lever, Jo ⚡</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pull-area">
+      <button class="pull-btn" id="pull-btn" onclick="pullLever()">PULL</button>
+      <div class="signature">For Jo · with love from Jake</div>
+    </div>
+
+    <div class="win-overlay" id="win-overlay">
+      <div class="win-content">
+        <div class="jackpot">JACKPOT!</div>
+        <div class="prize-amount">€100</div>
+        <div class="prize-message">On its way to your Revolut 📲</div>
+        <div class="divider"></div>
+        <div class="signoff">Happy birthday Jo x</div>
+        <div class="signoff-from">— from Jake</div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // ==================== CONFIG ====================
+    const SYMBOLS = ['🧿', '🏛️', '🍇', '🐙', '⚡', '🫒', '🏺'];
+    const SYMBOL_HEIGHT = 100;
+    const STRIP_COPIES = 40;
+    const MIN_SPIN = 18;
+
+    // 3 near-misses, then the rigged jackpot
+    const OUTCOMES = [
+      { reels: ['🐙', '🍇', '🏺'], msg: 'Hmm. The gods are merely warming up.' },
+      { reels: ['🍇', '🍇', '🐙'], msg: 'An octopus crashed the wine party.' },
+      { reels: ['🏛️', '🧿', '🏛️'], msg: 'SO close. The evil eye blocked the third column.' },
+      { reels: ['🏛️', '🏛️', '🏛️'], msg: 'JACKPOT' },
+    ];
+
+    // ==================== STATE ====================
+    let spinCount = 0;
+    let isSpinning = false;
+    const currentReelPositions = [0, 0, 0];
+
+    // ==================== INIT ====================
+    function buildReels() {
+      for (let r = 0; r < 3; r++) {
+        const reel = document.getElementById(`reel-${r}`);
+        const strip = reel.querySelector('.reel-strip');
+        for (let i = 0; i < STRIP_COPIES; i++) {
+          SYMBOLS.forEach(s => {
+            const div = document.createElement('div');
+            div.className = 'symbol';
+            div.textContent = s;
+            strip.appendChild(div);
+          });
+        }
+        // Set initial visible symbol so they don't all show the same one
+        // (shifted so no column appears before any spin — avoid spoiling the winning symbol)
+        const initialIndex = (r + 2) % SYMBOLS.length;
+        const initialY = -initialIndex * SYMBOL_HEIGHT;
+        strip.style.transform = `translateY(${initialY}px)`;
+        currentReelPositions[r] = initialY;
+      }
+    }
+
+    // ==================== SPIN ====================
+    function spinReel(reelIndex, targetSymbol, duration) {
+      return new Promise(resolve => {
+        const reel = document.getElementById(`reel-${reelIndex}`);
+        const strip = reel.querySelector('.reel-strip');
+
+        const currentY = currentReelPositions[reelIndex];
+        const currentIndex = Math.abs(currentY) / SYMBOL_HEIGHT;
+
+        // Find the next occurrence of targetSymbol at least MIN_SPIN positions ahead
+        const symbols = strip.children;
+        let targetIndex = -1;
+        for (let i = Math.floor(currentIndex + MIN_SPIN); i < symbols.length; i++) {
+          if (symbols[i].textContent === targetSymbol) {
+            targetIndex = i;
+            break;
+          }
+        }
+        if (targetIndex === -1) targetIndex = Math.floor(currentIndex + 20);
+
+        const finalY = -targetIndex * SYMBOL_HEIGHT;
+        currentReelPositions[reelIndex] = finalY;
+
+        strip.style.transition = `transform ${duration}ms cubic-bezier(0.15, 0.55, 0.2, 1)`;
+        strip.style.transform = `translateY(${finalY}px)`;
+
+        setTimeout(() => {
+          reel.classList.add('locked');
+          setTimeout(() => reel.classList.remove('locked'), 350);
+          resolve();
+        }, duration);
+      });
+    }
+
+    async function pullLever() {
+      if (isSpinning) return;
+      if (spinCount >= OUTCOMES.length) return;
+
+      isSpinning = true;
+      const btn = document.getElementById('pull-btn');
+      btn.disabled = true;
+
+      // Shake the machine
+      const body = document.getElementById('machine-body');
+      body.classList.add('shake');
+      setTimeout(() => body.classList.remove('shake'), 350);
+
+      // Fade out the message
+      const msgEl = document.getElementById('message');
+      msgEl.style.opacity = '0';
+
+      const outcome = OUTCOMES[spinCount];
+
+      // Spin the three reels, staggered
+      const spinPromises = [
+        spinReel(0, outcome.reels[0], 1400),
+        spinReel(1, outcome.reels[1], 1900),
+        spinReel(2, outcome.reels[2], 2400),
+      ];
+
+      await Promise.all(spinPromises);
+
+      spinCount++;
+      document.getElementById('spins').textContent = OUTCOMES.length - spinCount;
+
+      const isWin = outcome.reels.every(s => s === '🏛️');
+
+      if (isWin) {
+        const frame = document.getElementById('reels-frame');
+        frame.classList.add('winning');
+        setTimeout(() => showWinScreen(), 1300);
+      } else {
+        msgEl.textContent = outcome.msg;
+        msgEl.style.opacity = '1';
+        btn.disabled = false;
+        isSpinning = false;
+      }
+    }
+
+    // ==================== WIN ====================
+    function showWinScreen() {
+      const overlay = document.getElementById('win-overlay');
+      overlay.classList.add('show');
+      launchCoins();
+      // Keep launching coins in waves
+      setTimeout(launchCoins, 1500);
+      setTimeout(launchCoins, 3000);
+    }
+
+    function launchCoins() {
+      const overlay = document.getElementById('win-overlay');
+      const coinSymbols = ['🪙', '💰', '⭐', '🪙', '🪙', '✨'];
+      for (let i = 0; i < 30; i++) {
+        const coin = document.createElement('div');
+        coin.className = 'coin';
+        coin.textContent = coinSymbols[Math.floor(Math.random() * coinSymbols.length)];
+        coin.style.left = Math.random() * 100 + '%';
+        coin.style.animationDuration = (2.2 + Math.random() * 2.2) + 's';
+        coin.style.animationDelay = Math.random() * 1.5 + 's';
+        coin.style.fontSize = (22 + Math.random() * 18) + 'px';
+        overlay.appendChild(coin);
+        // Clean up after animation
+        setTimeout(() => coin.remove(), 6000);
+      }
+    }
+
+    // Init
+    buildReels();
+  </script>
+</body>
+</html>
